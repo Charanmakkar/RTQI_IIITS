@@ -1,0 +1,6 @@
+[submodule "RTQI_HW"]
+	path = RTQI_HW
+	url = https://github.com/Charanmakkar/RTQI_HW.git
+[submodule "RTQI_SW"]
+	path = RTQI_SW
+	url = https://github.com/Charanmakkar/RTQI_SW.git
