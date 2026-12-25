@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Docs Library — RTQI_IIITS</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="mobile-bar"><strong>RTQI_IIITS Portal</strong><button class="menu-btn">Menu</button></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-badge">Dec 2026 • v1.0 Hub</div><h1>RTQI_IIITS</h1><p>Real-Time Quality Inspection<br>Master Engineering Portal</p></div>
+    <nav class="nav">
+      <div class="nav-label">Overview</div>
+      <a href="../index.html"><span class="nav-icon">🏠</span>Project Home</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="evaluation.html"><span class="nav-icon">⚖️</span>RPi 5 vs Jetson Nano</a>
+      <a href="rpi5-4gb-plan.html"><span class="nav-icon">🎯</span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering</div>
+      <a href="hardware.html"><span class="nav-icon">🛠️</span>Hardware (RTQI_HW)</a>
+      <a href="software.html"><span class="nav-icon">💻</span>Software (RTQI_SW)</a>
+      <a href="planning.html"><span class="nav-icon">🗺️</span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Files</div>
+      <a href="budget.html"><span class="nav-icon">₹</span>Budget &amp; Costing (INR)</a>
+      <a href="reports.html" class="active"><span class="nav-icon">📚</span>Reports &amp; Docs Library</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Files:</strong> 30 docs + 10 images<br><strong>Location:</strong> ./rtqi/docs/</div>
+  </aside>
+  <main class="main"><div class="content-wrap">
+    <header class="hero">
+      <span class="hero-tag">Complete Bundled Archive</span>
+      <h2>Reports, Docs, BOMs &amp; Artifacts Library</h2>
+      <p>Every project document, spreadsheet, CSV, verification report, POC script, and visual asset — copied cleanly into <code>./rtqi/docs/</code> by category.</p>
+    </header>
+
+    <input type="text" id="doc-search" class="search-box" placeholder="Search documents, CSVs, BOM, EEPROM, YOLO, roadmap, budget...">
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">01</span>Evaluation Docs (<code>docs/evaluation/</code>)</h2></div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <a class="card-link" data-filter-item href="../docs/evaluation/rpi5_vs_jetson_nano_evaluation.md"><span class="pill pill-teal">Markdown</span><h3>rpi5_vs_jetson_nano_evaluation.md</h3><p>Full RPi 5 (4/8 GB) vs Jetson Nano B01 vs Orin Nano Super evaluation.</p></a>
+        <a class="card-link" data-filter-item href="../docs/evaluation/rpi5_4gb_execution_plan.md"><span class="pill pill-blue">Markdown</span><h3>rpi5_4gb_execution_plan.md</h3><p>Standalone RPi 5 (4 GB) + RPi5_HAT + YOLO11n/NCNN plan (no AI HAT).</p></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">02</span>Hardware &amp; Manufacturing (<code>docs/hardware/</code>)</h2></div>
+      <div class="grid-3" style="margin-bottom:0;">
+        <a class="card-link" data-filter-item href="../docs/hardware/rpi5-hardware-review.md"><span class="pill pill-teal">Review</span><h3>rpi5-hardware-review.md</h3><p>Circuit blocks, pin map, power path &amp; safety checks.</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/rpi5-bringup.md"><span class="pill pill-teal">Guide</span><h3>rpi5-bringup.md</h3><p>First power-up, EEPROM &amp; Linux peripheral setup.</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/jetson-to-rpi5-migration.md"><span class="pill pill-teal">Matrix</span><h3>jetson-to-rpi5-migration.md</h3><p>4-layer Jetson to 2-layer RPi 5 migration matrix.</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/test-report-and-poc.md"><span class="pill pill-blue">Test Report</span><h3>test-report-and-poc.md</h3><p>18/18 circuit &amp; 11/11 integrity verification results.</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/RTQI_RPi5_HAT_Rev1_2Layer_BOM.csv"><span class="pill pill-amber">BOM CSV</span><h3>RPi5_HAT Rev1 BOM</h3><p>98 rows (96 placed, 2 DNP R9/R10).</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/RTQI_RPi5_HAT_Rev1_2Layer_CPL.csv"><span class="pill pill-amber">CPL CSV</span><h3>RPi5_HAT Pick &amp; Place</h3><p>Production assembly placement CSV.</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/rtqi_rpi5_hat_poc.py"><span class="pill pill-purple">Python POC</span><h3>rtqi_rpi5_hat_poc.py</h3><p>Driver POC for ISM330DHCX, IIS2MDC, DS3231 &amp; NEO-F10N.</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/rtqi-rpi5-hat.dts"><span class="pill pill-purple">Device Tree</span><h3>rtqi-rpi5-hat.dts</h3><p>HAT+ overlay configuring UART0, SPI0, I²C1 &amp; pps-gpio.</p></a>
+        <a class="card-link" data-filter-item href="../docs/hardware/eeprom_settings.txt"><span class="pill pill-purple">EEPROM</span><h3>eeprom_settings.txt</h3><p>CAT24C32 HAT+ ID EEPROM configuration.</p></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">03</span>Software Docs (<code>docs/software/</code>)</h2></div>
+      <div class="grid-3" style="margin-bottom:0;">
+        <a class="card-link" data-filter-item href="../docs/software/pipeline_and_db.md"><span class="pill pill-purple">Architecture</span><h3>pipeline_and_db.md</h3><p>Parallel pipeline, dedup cache &amp; SQLite WAL schema.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/module_reference.md"><span class="pill pill-purple">API</span><h3>module_reference.md</h3><p>Module-by-module developer reference.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/rpi5_setup_and_tuning.md"><span class="pill pill-blue">RPi 5</span><h3>rpi5_setup_and_tuning.md</h3><p>OS dependencies, NCNN export, watchdog &amp; systemd.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/gps_imu_wiring.md"><span class="pill pill-teal">Sensors</span><h3>gps_imu_wiring.md</h3><p>GPS &amp; 6/9-axis IMU wiring guide.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/usage_and_config.md"><span class="pill pill-teal">User Guide</span><h3>usage_and_config.md</h3><p>GUI, CLI &amp; configuration usage.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/deployment_and_testing.md"><span class="pill pill-amber">Deploy</span><h3>deployment_and_testing.md</h3><p>Deployment &amp; test execution guide.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/testing_and_verification.md"><span class="pill pill-amber">QA</span><h3>testing_and_verification.md</h3><p>Automated pytest suite &amp; verification.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/settings.yaml"><span class="pill pill-blue">Config</span><h3>settings.yaml</h3><p>Master RTQI_SW YAML configuration snapshot.</p></a>
+        <a class="card-link" data-filter-item href="../docs/software/SW_DOCS_INDEX.md"><span class="pill pill-teal">Index</span><h3>SW_DOCS_INDEX.md</h3><p>Original RTQI_SW documentation index.</p></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">04</span>Budget &amp; Planning Deliverables (<code>docs/budget/</code> &amp; <code>docs/planning/</code>)</h2></div>
+      <div class="grid-3" style="margin-bottom:0;">
+        <a class="card-link" data-filter-item href="../docs/budget/RTQI_PCB_Manufacture_Cost_Estimate.xlsx"><span class="pill pill-amber">Excel XLSX</span><h3>PCB Cost Estimate Workbook</h3><p>7 formula-driven sheets in INR ₹.</p></a>
+        <a class="card-link" data-filter-item href="../docs/budget/COST_ESTIMATE_REPORT.md"><span class="pill pill-amber">Markdown</span><h3>COST_ESTIMATE_REPORT.md</h3><p>Executive summary of landed prototype pricing.</p></a>
+        <a class="card-link" data-filter-item href="../docs/planning/Pothole_Detection_System_Engineering_Documentation.docx"><span class="pill pill-blue">Word DOCX</span><h3>Engineering Documentation</h3><p>Comprehensive system engineering specification (4.9 MB).</p></a>
+        <a class="card-link" data-filter-item href="../docs/planning/Pothole_Detection_System_Technical_Workbook.xlsx"><span class="pill pill-blue">Excel XLSX</span><h3>Technical Workbook</h3><p>Project technical planning workbook.</p></a>
+        <a class="card-link" data-filter-item href="../docs/planning/architecture.md"><span class="pill pill-teal">Markdown</span><h3>architecture.md</h3><p>RTQI_SW parallel architecture overview.</p></a>
+        <a class="card-link" data-filter-item href="../docs/planning/roadmap.md"><span class="pill pill-teal">Markdown</span><h3>roadmap.md</h3><p>Phased RTQI_SW roadmap.</p></a>
+      </div>
+    </div>
+
+    <footer>RTQI_IIITS Portal • Full Document Library • <a href="../index.html">Back to Home</a></footer>
+  </div></main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

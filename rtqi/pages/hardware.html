@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware (RTQI_HW) — RTQI_IIITS</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="mobile-bar"><strong>RTQI_IIITS Portal</strong><button class="menu-btn">Menu</button></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-badge">Dec 2026 • v1.0 Hub</div><h1>RTQI_IIITS</h1><p>Real-Time Quality Inspection<br>Master Engineering Portal</p></div>
+    <nav class="nav">
+      <div class="nav-label">Overview</div>
+      <a href="../index.html"><span class="nav-icon">🏠</span>Project Home</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="evaluation.html"><span class="nav-icon">⚖️</span>RPi 5 vs Jetson Nano</a>
+      <a href="rpi5-4gb-plan.html"><span class="nav-icon">🎯</span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering</div>
+      <a href="hardware.html" class="active"><span class="nav-icon">🛠️</span>Hardware (RTQI_HW)</a>
+      <a href="software.html"><span class="nav-icon">💻</span>Software (RTQI_SW)</a>
+      <a href="planning.html"><span class="nav-icon">🗺️</span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Files</div>
+      <a href="budget.html"><span class="nav-icon">₹</span>Budget &amp; Costing (INR)</a>
+      <a href="reports.html"><span class="nav-icon">📚</span>Reports &amp; Docs Library</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Active PCB:</strong> 2-Layer RPi5_HAT<br><strong>Legacy:</strong> 4-Layer Jetson_HAT</div>
+  </aside>
+  <main class="main"><div class="content-wrap">
+    <header class="hero">
+      <span class="hero-tag">RTQI_HW • Active 2-Layer KiCad Design</span>
+      <h2>Hardware &amp; PCB Visual Gallery</h2>
+      <p>Complete <strong>2-layer Raspberry Pi 5 HAT+ (<code>Rev1_2Layer</code>)</strong> with dual-band GNSS + 1PPS, 6-axis IMU, magnetometer, RTC, dual-input 5.10 V/5 A power, and HAT+ ID EEPROM — plus legacy Jetson Nano B01 reference.</p>
+      <div class="hero-actions">
+        <a href="../docs/hardware/rpi5-hardware-review.md" class="btn btn-primary">Hardware Review (.md)</a>
+        <a href="../docs/hardware/rpi5-bringup.md" class="btn">Bring-Up Guide</a>
+        <a href="../docs/hardware/RTQI_RPi5_HAT_Rev1_2Layer_BOM.csv" class="btn">BOM CSV</a>
+        <a href="../docs/hardware/test-report-and-poc.md" class="btn">Test Report (18/18)</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">01</span>Active <code>RPi5_HAT</code> vs Legacy <code>Jetson_HAT</code></h2><span class="section-sub">Key migration deltas</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Area</th><th class="col-win">RPi5 HAT+ (<code>Rev1_2Layer</code> — Active)</th><th class="col-avoid">Jetson HAT (<code>Rev2_Prod</code> — Legacy)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PCB Layers &amp; Size</strong></td><td class="col-win"><strong>2-Layer FR-4</strong>, <code>65.0 × 56.0 mm</code> + FPC slot</td><td class="col-avoid">4-Layer FR-4, <code>100 × 79 mm</code></td></tr>
+          <tr><td><strong>5 V Buck Setpoint</strong></td><td class="col-win"><strong>5.10 V / 5 A</strong> (<code>R14 = 97.6 kΩ</code>)</td><td class="col-avoid">5.00 V / 5 A (<code>R14 = 95.3 kΩ</code>)</td></tr>
+          <tr><td><strong>HAT+ ID EEPROM</strong></td><td class="col-win"><code>U12 CAT24C32</code> (0x50) auto-loads DT overlay</td><td class="col-avoid">None</td></tr>
+          <tr><td><strong>GNSS + 1PPS</strong></td><td class="col-win"><code>NEO-F10N</code> → <code>/dev/ttyAMA0</code> + <code>/dev/pps0</code></td><td class="col-avoid"><code>/dev/ttyTHS1</code> + userspace GPIO</td></tr>
+          <tr><td><strong>IMU / Mag / RTC</strong></td><td class="col-win"><code>ISM330DHCX</code> (SPI0) + <code>IIS2MDC</code> (hub) + <code>DS3231</code> (I²C1)</td><td class="col-avoid">Same ICs (Jetson-IO pinmux)</td></tr>
+          <tr><td><strong>50 Ω RF Feed</strong></td><td class="col-win">2-layer CPWG (<code>50.09 Ω</code>)</td><td class="col-avoid">4-layer 13 mil microstrip</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">02</span>PCB Renders, Layout, Pinout &amp; Simulation</h2><span class="section-sub">Bundled inside ./rtqi/assets/images/</span></div>
+      <div class="grid-2">
+        <div class="img-card"><img src="../assets/images/RTQI_RPi5_HAT_3D_Isometric.png" alt="3D Isometric View"><div class="cap">3D Isometric Assembly — RPi5 HAT+ (Rev1_2Layer)</div></div>
+        <div class="img-card"><img src="../assets/images/RTQI_RPi5_HAT_2Layer_Layout_Preview.png" alt="2-Layer Layout Preview"><div class="cap">2-Layer PCB Layout Preview (F.Cu / B.Cu)</div></div>
+        <div class="img-card"><img src="../assets/images/RTQI_RPi5_HAT_Pinout_Map.png" alt="40-Pin Pinout Map"><div class="cap">40-Pin Raspberry Pi 5 Header Mapping</div></div>
+        <div class="img-card"><img src="../assets/images/circuit_simulation_plots.png" alt="Circuit Simulation Plots"><div class="cap">Circuit Verification &amp; Power Simulation Plots (18/18 PASS)</div></div>
+        <div class="img-card"><img src="../assets/images/RTQI_RPi5_HAT_3D_Top.png" alt="3D Top View"><div class="cap">3D Top View (65 × 56 mm Outline)</div></div>
+        <div class="img-card"><img src="../assets/images/RTQI_RPi5_HAT_3D_Bottom.png" alt="3D Bottom View"><div class="cap">3D Bottom View</div></div>
+      </div>
+      <div class="img-card" style="margin-top:16px;"><img src="../assets/images/RTQI_RPi5_HAT_3D_Side_Clearance.png" alt="3D Side Clearance"><div class="cap">Side Clearance &amp; Stacking Height Check</div></div>
+    </div>
+
+    <footer>RTQI_IIITS Portal • Hardware (RTQI_HW) • <a href="../index.html">Back to Home</a></footer>
+  </div></main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

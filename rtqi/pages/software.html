@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software (RTQI_SW) — RTQI_IIITS</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="mobile-bar"><strong>RTQI_IIITS Portal</strong><button class="menu-btn">Menu</button></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-badge">Dec 2026 • v1.0 Hub</div><h1>RTQI_IIITS</h1><p>Real-Time Quality Inspection<br>Master Engineering Portal</p></div>
+    <nav class="nav">
+      <div class="nav-label">Overview</div>
+      <a href="../index.html"><span class="nav-icon">🏠</span>Project Home</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="evaluation.html"><span class="nav-icon">⚖️</span>RPi 5 vs Jetson Nano</a>
+      <a href="rpi5-4gb-plan.html"><span class="nav-icon">🎯</span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering</div>
+      <a href="hardware.html"><span class="nav-icon">🛠️</span>Hardware (RTQI_HW)</a>
+      <a href="software.html" class="active"><span class="nav-icon">💻</span>Software (RTQI_SW)</a>
+      <a href="planning.html"><span class="nav-icon">🗺️</span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Files</div>
+      <a href="budget.html"><span class="nav-icon">₹</span>Budget &amp; Costing (INR)</a>
+      <a href="reports.html"><span class="nav-icon">📚</span>Reports &amp; Docs Library</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Pipeline:</strong> Parallel + SQLite WAL<br><strong>Stack:</strong> Python 3.11+ • NCNN</div>
+  </aside>
+  <main class="main"><div class="content-wrap">
+    <header class="hero hero-purple">
+      <span class="hero-tag">RTQI_SW • Zero-Delay Edge Pipeline</span>
+      <h2>Software, AI Pipeline &amp; Database</h2>
+      <p>Multi-threaded producer-consumer architecture running <strong>YOLO11n (NCNN) + ByteTrack</strong>, rolling deduplication, lock-protected 10 Hz telemetry, SQLite WAL evidence storage, and thermal watchdog.</p>
+      <div class="hero-actions">
+        <a href="../docs/software/pipeline_and_db.md" class="btn btn-primary">Pipeline &amp; DB Spec</a>
+        <a href="../docs/software/module_reference.md" class="btn">Module Reference</a>
+        <a href="../docs/software/rpi5_setup_and_tuning.md" class="btn">RPi 5 Tuning Guide</a>
+        <a href="../docs/software/settings.yaml" class="btn">settings.yaml</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">01</span>Parallel Producer-Consumer Pipeline</h2><span class="section-sub">5 decoupled worker threads</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Worker / Module</th><th>Responsibility</th><th>Key Safety Guarantee</th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>CaptureWorker</code></strong></td><td>Reads USB / CSI (<code>picamera2</code>) / video stream</td><td>Bounded <code>queue.Queue(maxsize=2)</code> drop-oldest → zero stale frames</td></tr>
+          <tr><td><strong><code>SensorWorker</code></strong></td><td>Polls GPS &amp; IMU at 10 Hz</td><td>Lock-protected <code>TelemetrySnapshot</code> (non-blocking reads)</td></tr>
+          <tr><td><strong><code>InferenceWorker</code></strong></td><td>Runs <code>YOLO11n (NCNN) + ByteTrack</code> + ROI HUD</td><td><code>min_confirm_frames: 3</code> + rolling TTL deduplication cache</td></tr>
+          <tr><td><strong><code>StorageWorker</code></strong></td><td>Saves annotated JPEG &amp; SQLite rows</td><td>WAL mode + detection-only writes (one JPEG per frame batch)</td></tr>
+          <tr><td><strong><code>SystemWatchdog</code></strong></td><td>Monitors CPU, RAM, disk &amp; SoC temp</td><td>Warn @ 75°C • adaptive frame-skip @ 80°C • disk guard @ 500 MB</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout callout-warn">
+        <strong>Known Driver Integration Gap:</strong> <code>RTQI_SW/sensors/imu_i2c.py</code> currently targets MPU6050/MPU9250 over I²C. Before live <code>RPi5_HAT</code> road tests, port <code>ISM330DHCX</code> (SPI0), <code>IIS2MDC</code> (sensor hub I²C), <code>DS3231</code> (RTC), and <code>NEO-F10N</code> (<code>/dev/ttyAMA0</code> + <code>/dev/pps0</code>) from <a href="../docs/hardware/rtqi_rpi5_hat_poc.py">rtqi_rpi5_hat_poc.py</a>.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-head"><h2><span class="section-num">02</span>YOLO Model Choice</h2></div>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">For single-class pothole detection on RPi 5 (4 GB, no AI HAT):</p>
+        <ul class="checklist">
+          <li><strong><code>YOLO11n</code> (NCNN @ 416)</strong> — #1 default (~8–12 FPS, ~2.6M params).</li>
+          <li><strong><code>YOLO11n</code> (NCNN @ 320)</strong> — speed pick (~12–18 FPS, &gt;40 km/h).</li>
+          <li><strong><code>YOLOv8n</code> (NCNN)</strong> — #2 rock-solid fallback (~3.2M params).</li>
+          <li><strong>Never run <code>.pt</code> in production</strong> — NCNN is ~2–4× faster &amp; leaner.</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-head"><h2><span class="section-num">03</span>Database Schema (SQLite WAL)</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Table</th><th>Key Columns</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>sessions</code></strong></td><td><code>id</code>, <code>started_at</code>, <code>ended_at</code>, <code>device_name</code>, <code>app_version</code>, <code>gps_mode</code>, <code>imu_mode</code>, <code>total_unique_potholes</code></td></tr>
+            <tr><td><strong><code>pothole_events</code></strong></td><td><code>id</code>, <code>session_id</code>, <code>track_id</code>, <code>timestamp_utc</code>, <code>latitude/longitude</code>, <code>speed_kmh</code>, <code>impact_g</code>, <code>confidence</code>, <code>severity_score</code>, <code>image_path</code></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <footer>RTQI_IIITS Portal • Software (RTQI_SW) • <a href="../index.html">Back to Home</a></footer>
+  </div></main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

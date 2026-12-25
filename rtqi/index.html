@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTQI_IIITS — Master Engineering Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="mobile-bar">
+  <strong>RTQI_IIITS Portal</strong>
+  <button class="menu-btn">Menu</button>
+</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">Dec 2026 • v1.0 Hub</div>
+      <h1>RTQI_IIITS</h1>
+      <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">Overview</div>
+      <a href="index.html" class="active"><span class="nav-icon">🏠</span>Project Home</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="pages/evaluation.html"><span class="nav-icon">⚖️</span>RPi 5 vs Jetson Nano</a>
+      <a href="pages/rpi5-4gb-plan.html"><span class="nav-icon">🎯</span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering</div>
+      <a href="pages/hardware.html"><span class="nav-icon">🛠️</span>Hardware (RTQI_HW)</a>
+      <a href="pages/software.html"><span class="nav-icon">💻</span>Software (RTQI_SW)</a>
+      <a href="pages/planning.html"><span class="nav-icon">🗺️</span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Files</div>
+      <a href="pages/budget.html"><span class="nav-icon">₹</span>Budget &amp; Costing (INR)</a>
+      <a href="pages/reports.html"><span class="nav-icon">📚</span>Reports &amp; Docs Library</a>
+    </nav>
+    <div class="sidebar-footer">
+      <strong>Target:</strong> RPi 5 (4 / 8 GB) + RPi5_HAT<br>
+      <strong>Model:</strong> YOLO11n → NCNN<br>
+      <strong>Currency:</strong> INR ₹ (₹92.90/USD)
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="content-wrap">
+      <header class="hero">
+        <span class="hero-tag">Unified Offline Project Hub</span>
+        <h2>RTQI_IIITS — Pothole Detection &amp; Road Quality Index</h2>
+        <p>Single-place portal aggregating <strong>Hardware</strong>, <strong>Software</strong>, <strong>Platform Evaluation</strong>, <strong>Planning</strong>, <strong>Budget (INR ₹)</strong>, and <strong>All Reports &amp; Artifacts</strong>. Everything is self-contained inside <code>./rtqi/</code> for offline browsing and printing.</p>
+        <div class="hero-actions">
+          <a href="pages/evaluation.html" class="btn btn-primary">RPi 5 vs Jetson Evaluation →</a>
+          <a href="pages/rpi5-4gb-plan.html" class="btn">RPi 5 (4 GB) No-AI-HAT Plan</a>
+          <a href="pages/reports.html" class="btn">All Files &amp; Downloads</a>
+        </div>
+      </header>
+
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="val">RPi 5</div>
+          <div class="lbl">Approved Platform</div>
+          <div class="sub">8 GB Pilot • 4 GB Budget Fleet</div>
+        </div>
+        <div class="kpi">
+          <div class="val">YOLO11n</div>
+          <div class="lbl">Locked Edge Model</div>
+          <div class="sub">NCNN @ 416 / 320 (never .pt)</div>
+        </div>
+        <div class="kpi">
+          <div class="val">2-Layer</div>
+          <div class="lbl">RPi5_HAT PCB</div>
+          <div class="sub">18/18 Circuit • 11/11 Integrity</div>
+        </div>
+        <div class="kpi">
+          <div class="val" style="font-size:18px;">₹14,350–21,500</div>
+          <div class="lbl">Pilot Unit Est. (INR)</div>
+          <div class="sub">Ex-cam / enclosure / GST</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2><span class="section-num">01</span>Explore Every Section</h2>
+          <span class="section-sub">7 dedicated modules inside ./rtqi/pages/</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:0;">
+          <a class="card-link" href="pages/evaluation.html">
+            <span class="pill pill-teal">Decision</span>
+            <h3>RPi 5 vs Jetson Nano →</h3>
+            <p>Full product evaluation across HW, SW/OS, RAM, CPU, FPS, power, lifecycle &amp; Orin Nano Super upgrade path.</p>
+          </a>
+          <a class="card-link" href="pages/rpi5-4gb-plan.html">
+            <span class="pill pill-blue">Budget Build</span>
+            <h3>RPi 5 (4 GB) Only Plan →</h3>
+            <p>No extra AI HAT blueprint: 4 GB RAM budget, <code>YOLO11n</code> → NCNN tuning, <code>settings.yaml</code> &amp; Go/No-Go checklist.</p>
+          </a>
+          <a class="card-link" href="pages/hardware.html">
+            <span class="pill pill-teal">RTQI_HW</span>
+            <h3>Hardware &amp; 3D Gallery →</h3>
+            <p>2-layer <code>RPi5_HAT</code> specs, sensors, 3D renders, pinout map, sim plots &amp; legacy 4-layer Jetson HAT.</p>
+          </a>
+          <a class="card-link" href="pages/software.html">
+            <span class="pill pill-purple">RTQI_SW</span>
+            <h3>Software &amp; AI Pipeline →</h3>
+            <p>Zero-delay parallel threads, <code>YOLO11n</code> NCNN rationale, ByteTrack dedup, SQLite WAL &amp; watchdog.</p>
+          </a>
+          <a class="card-link" href="pages/planning.html">
+            <span class="pill pill-amber">Roadmap</span>
+            <h3>Planning &amp; Deliverables →</h3>
+            <p>Phased execution roadmap, known integration gaps, DOCX/XLSX deliverables &amp; verification targets.</p>
+          </a>
+          <a class="card-link" href="pages/budget.html">
+            <span class="pill pill-teal">INR ₹</span>
+            <h3>Budget &amp; Costing →</h3>
+            <p>JLCPCB vs LionCircuits vs DigiKey pricing, BOM cost drivers, ₹1,200 <code>J6</code> saving &amp; visual charts.</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="img-card">
+          <img src="assets/images/rtqi_hero.jpg" alt="RTQI Road Inspection Hero">
+          <div class="cap">RTQI_IIITS — Vehicle-mounted road pothole detection &amp; geo-tagging system</div>
+        </div>
+        <div class="img-card">
+          <img src="assets/images/rpi5_rig.jpg" alt="Raspberry Pi 5 Deployment Rig">
+          <div class="cap">Target Deployment — Raspberry Pi 5 + Active Cooler + 2-layer RPi5_HAT</div>
+        </div>
+      </div>
+
+      <footer>
+        RTQI_IIITS Master Engineering Portal • All assets bundled locally inside <code>./rtqi/</code> • Updated Dec 25, 2026
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -19,7 +19,8 @@ End-to-end hardware and software platform for real-time road pothole detection, 
 
 ## Repository Layout
 
-- **[platform_evaluation/](platform_evaluation/index.html)** — **Single Evaluation Hub** linking the HTML/PDF-ready RPi 5 (4 GB / 8 GB) vs Jetson Nano B01 report, standalone [RPi 5 (4 GB) execution plan](platform_evaluation/rpi5_4gb_plan.html), INR cost references, and `YOLO11n` → NCNN rationale.
+- **[rtqi/index.html](rtqi/index.html)** — **Master Unified Offline Portal** bringing together **Home, Platform Evaluation, RPi 5 (4 GB) Plan, Hardware (`RTQI_HW`), Software (`RTQI_SW`), Planning, Budget (INR ₹), and all 30 bundled docs + 10 visual assets** in one navigable website.
+- **[platform_evaluation/](platform_evaluation/index.html)** — **Evaluation Hub** linking the HTML/PDF-ready RPi 5 (4 GB / 8 GB) vs Jetson Nano B01 report, standalone [RPi 5 (4 GB) execution plan](platform_evaluation/rpi5_4gb_plan.html), INR cost references, and `YOLO11n` → NCNN rationale.
 - **[RTQI_HW/](RTQI_HW/README.md)** — Custom sensor/power HAT designs, verification suites, bring-up docs, and PCB cost estimates.
   - **[RPi5_HAT/](RTQI_HW/RPi5_HAT/README.md)** — **Primary** 2-layer KiCad Raspberry Pi 5 HAT+ (`NEO-F10N` L1/L5 GNSS + 1PPS, `ISM330DHCX` IMU, `IIS2MDC` magnetometer, `DS3231` RTC, dual-input PD/XT30 + `5.10 V / 5 A` buck, `CAT24C32` EEPROM).
   - **[Jetson_HAT/](RTQI_HW/Jetson_HAT)** — **Legacy** 4-layer Altium Jetson Nano B01 HAT (`Rev2_Prod`), preserved for reference.

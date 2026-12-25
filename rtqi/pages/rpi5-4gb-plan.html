@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi 5 (4 GB) Only Plan — RTQI_IIITS</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="mobile-bar"><strong>RTQI_IIITS Portal</strong><button class="menu-btn">Menu</button></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-badge">Dec 2026 • v1.0 Hub</div><h1>RTQI_IIITS</h1><p>Real-Time Quality Inspection<br>Master Engineering Portal</p></div>
+    <nav class="nav">
+      <div class="nav-label">Overview</div>
+      <a href="../index.html"><span class="nav-icon">🏠</span>Project Home</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="evaluation.html"><span class="nav-icon">⚖️</span>RPi 5 vs Jetson Nano</a>
+      <a href="rpi5-4gb-plan.html" class="active"><span class="nav-icon">🎯</span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering</div>
+      <a href="hardware.html"><span class="nav-icon">🛠️</span>Hardware (RTQI_HW)</a>
+      <a href="software.html"><span class="nav-icon">💻</span>Software (RTQI_SW)</a>
+      <a href="planning.html"><span class="nav-icon">🗺️</span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Files</div>
+      <a href="budget.html"><span class="nav-icon">₹</span>Budget &amp; Costing (INR)</a>
+      <a href="reports.html"><span class="nav-icon">📚</span>Reports &amp; Docs Library</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Build:</strong> RPi 5 (4 GB) • No AI HAT<br><strong>Model:</strong> YOLO11n → NCNN</div>
+  </aside>
+  <main class="main"><div class="content-wrap">
+    <header class="hero hero-blue">
+      <span class="hero-tag">Standalone Build • No Extra AI HAT</span>
+      <h2>RPi 5 (4 GB) + <code>RPi5_HAT</code> + <code>RTQI_SW</code></h2>
+      <p>Complete execution blueprint using <strong>only your Raspberry Pi 5 (4 GB), your 2-layer PCB, and headless software</strong> — zero external AI accelerator.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../docs/evaluation/rpi5_4gb_execution_plan.md" class="btn">View Markdown Blueprint</a>
+      </div>
+    </header>
+
+    <div class="grid-4">
+      <div class="kpi"><div class="val" style="font-size:17px;">₹14,350–18,050</div><div class="lbl">Pilot Unit Est. (INR)</div><div class="sub">Ex-cam / enclosure / GST</div></div>
+      <div class="kpi"><div class="val">8–18 FPS</div><div class="lbl">YOLO11n NCNN</div><div class="sub">@ 416 (8–12) / @ 320 (12–18)</div></div>
+      <div class="kpi"><div class="val">1.0–1.65 GB</div><div class="lbl">Active RAM (4 GB)</div><div class="sub">~2.2–2.9 GB free headroom</div></div>
+      <div class="kpi"><div class="val">15–45 km/h</div><div class="lbl">Sweet-Spot Speed</div><div class="sub">10–25 frames per pothole</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head"><h2><span class="section-num">01</span>Recommended Model &amp; Why NCNN Over <code>.pt</code></h2><span class="section-sub">Locked production choice</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Model (NCNN Export)</th><th>Params / GFLOPs</th><th><code>imgsz</code></th><th>Est. FPS (RPi 5 CPU)</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>YOLO11n</code></strong></td><td>~2.6 M / ~6.5</td><td><strong>416</strong></td><td><strong>8–12 FPS</strong></td><td><span class="pill pill-teal">#1 Final Default</span></td></tr>
+          <tr><td><strong><code>YOLO11n</code></strong></td><td>~2.6 M / ~6.5</td><td><strong>320</strong></td><td><strong>12–18 FPS</strong></td><td><span class="pill pill-blue">Fast (&gt;40 km/h)</span></td></tr>
+          <tr><td><code>YOLOv8n</code></td><td>~3.2 M / ~8.7</td><td>416</td><td>8–12 FPS</td><td><span class="pill pill-teal">#2 Safe Fallback</span></td></tr>
+          <tr><td><code>YOLOv12n</code></td><td>—</td><td>416</td><td>4–7 FPS</td><td><span class="pill pill-amber">A2C2f Slow on CPU</span></td></tr>
+          <tr><td><code>YOLOv8s / YOLO11s+</code></td><td>~11.2 M / ~28.6</td><td>416</td><td>2–4 FPS</td><td><span class="pill pill-red">Avoid (No AI HAT)</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout callout-tip">
+        <strong>Never run <code>.pt</code> in production:</strong> PyTorch <code>.pt</code> is a training format with Python overhead, heavy RAM usage, and generic CPU kernels (~3–5 FPS). <strong>NCNN</strong> (<code>.param</code>+<code>.bin</code>) is a lean C++ engine using <strong>ARM NEON SIMD / FP16 operator fusion</strong> — ~2–4× faster, lower RAM, cooler SoC, and identical FP16 mAP (<code>half=True</code>).
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-head"><h2><span class="section-num">02</span>Headless <code>settings.yaml</code></h2></div>
+        <pre><code>app:
+  device_name: "rpi5-4gb-unit-01"
+  headless: true
+camera:
+  source: "picamera2"
+  width: 1280
+  height: 720
+  target_fps: 20
+detector:
+  model_path: "data/models/yolo11n_pothole_ncnn_model"
+  backend: "ncnn"
+  device: "cpu"
+  imgsz: 416         # Drop to 320 if FPS &lt; 8
+storage:
+  jpeg_quality: 85
+safety:
+  queue_max_frames: 2
+  storage_queue_max: 64
+  rpi_temp_throttle_c: 80.0</code></pre>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-head"><h2><span class="section-num">03</span>Go / No-Go Checklist</h2></div>
+        <ul class="checklist">
+          <li>Flash <strong>Raspberry Pi OS Lite (64-bit Bookworm)</strong> — NO desktop.</li>
+          <li>Swap <code>J6</code> to generic 15 mm stacking header (saves ~₹1,200/board).</li>
+          <li>Keep <code>J5</code> <strong>OPEN</strong> first; load-test 5.10 V buck before closing.</li>
+          <li>Port <code>ISM330DHCX</code>, <code>IIS2MDC</code>, <code>DS3231</code> &amp; <code>NEO-F10N</code> PPS drivers.</li>
+          <li>60-min soak test: <strong>≥8 FPS</strong>, <strong>&lt;2.2 GB RAM</strong>, <strong>&lt;75°C SoC</strong>.</li>
+          <li>Test 5 hard power cuts → intact SQLite <code>WAL</code> DB &amp; clean reboot.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>RTQI_IIITS Portal • RPi 5 (4 GB) Execution Plan • <a href="../index.html">Back to Home</a></footer>
+  </div></main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
